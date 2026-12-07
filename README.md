@@ -1,19 +1,26 @@
-# InfoPilot
-**Research. Compare. Decide.**
+# BERRIN MAD IDEAS
+**Ideas Different. Solutions Better.**
 
-InfoPilot is an emerging AI-assisted research initiative helping small businesses organise publicly available information into clear research briefs and comparisons.
+Berrin Mad Ideas is a growing digital-solutions initiative focused on practical, clearly scoped work for small businesses.
 
 ## Website pages
 - `index.html` — Home
 - `services.html` — Services
-- `reports.html` — Demonstration reports
-- `process.html` — How it works
-- `about.html` — About InfoPilot
-- `contact.html` — Enquiry draft form
+- `reports.html` — Demonstration concepts
+- `process.html` — How we work
+- `about.html` — About
+- `contact.html` — Contact
+
+## Services presented
+- Websites and landing pages
+- Digital menus and catalogues
+- Graphic and photo design
+- Writing and business content
+- Simple business spreadsheets
 
 ## Project structure
 ```
-InfoPilot/
+BERRIN-MAD-IDEAS/
 ├── index.html
 ├── services.html
 ├── reports.html
@@ -22,19 +29,18 @@ InfoPilot/
 ├── contact.html
 └── assets/
     ├── css/style.css
-    └── js/main.js
+    ├── js/main.js
+    └── images/infopilot-favicon.svg
 ```
 
 ## Publish with GitHub Pages
-1. Open the repository **Settings**.
-2. Select **Pages** in the sidebar.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then click **Save**.
-5. Wait for GitHub Pages to finish publishing. The site address should be `https://rf983edu.github.io/InfoPilot/`.
+1. Open repository **Settings → Pages**.
+2. Select **Deploy from a branch**.
+3. Choose branch `main` and folder `/(root)`, then save.
+4. Wait for GitHub Pages to finish publishing. The repository's Pages URL is shown in Settings → Pages.
 
-## Important notes
-- The reports page contains demonstration samples, not commissioned client work or independent product tests.
-- Check current official sources before reusing software features, availability or prices in a customer report.
-- The contact page currently prepares an enquiry draft in the browser; it does not send or store submissions.
-- The site is a static HTML/CSS/JavaScript project and does not collect payments or customer accounts.
-- AI tools may assist with research and drafting. Every client-facing report should be reviewed, fact-checked and clearly disclose its research date, sources and limitations.
+## Notes
+- The work cards on the Our Work page are clearly labelled illustrative concepts, not client commissions.
+- The contact page opens an email draft; it does not send or store enquiries automatically.
+- This is a static HTML/CSS/JavaScript website. It does not collect payments or create customer accounts.
+- Confirm the project scope, delivery timeline and any costs before accepting work. Avoid promising sales or business outcomes.
