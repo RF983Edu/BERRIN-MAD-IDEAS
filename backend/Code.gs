@@ -51,7 +51,12 @@ function doPost(e) {
   }
 }
 
-function safeCell_(value) {\n  const text = String(value || "");\n  return /^[=+\\-@\\t\\r]/.test(text) ? "'"+text : text;\n}\n\nfunction clean_(value, maxLength) {
+function safeCell_(value) {
+  const text = String(value || "");
+  return /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
+}
+
+function clean_(value, maxLength) {
   return String(value || "").replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, maxLength);
 }
 
