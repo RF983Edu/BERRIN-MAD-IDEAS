@@ -40,7 +40,7 @@ function doPost(e) {
         sheet.appendRow(["Received at", "Name", "Email", "Business / project", "Service", "Timeline", "Project details"]);
         sheet.setFrozenRows(1);
       }
-      sheet.appendRow([new Date(), name, email, business, service, timeline, details]);
+      sheet.appendRow([new Date(), safeCell_(name), safeCell_(email), safeCell_(business), safeCell_(service), safeCell_(timeline), safeCell_(details)]);
     } finally {
       lock.releaseLock();
     }
@@ -51,7 +51,7 @@ function doPost(e) {
   }
 }
 
-function clean_(value, maxLength) {
+function safeCell_(value) {\n  const text = String(value || "");\n  return /^[=+\\-@\\t\\r]/.test(text) ? "'"+text : text;\n}\n\nfunction clean_(value, maxLength) {
   return String(value || "").replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, maxLength);
 }
 
