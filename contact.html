@@ -36,12 +36,14 @@
 <p>You do not need a perfect plan. Tell us what your business does, what you need help with and what a useful result would look like.</p>
 <div class="enquiry-point"><span>01</span><div><b>Choose the kind of work</b><small>Website, digital menu, design, writing or a simple business tool.</small></div></div>
 <div class="enquiry-point"><span>02</span><div><b>Describe the goal</b><small>A short explanation is enough. Please do not include passwords or sensitive information.</small></div></div>
-<div class="enquiry-point"><span>03</span><div><b>Review before sending</b><small>Your email app opens with a prepared draft. You remain in control of sending it.</small></div></div>
+<div class="enquiry-point"><span>03</span><div><b>We review your enquiry</b><small>Your details are sent to our private enquiry spreadsheet for review.</small></div></div>
 <p style="margin-top:28px">Prefer email? <a href="mailto:rf983productions@gmail.com" style="color:#7629d2;font-weight:700">rf983productions@gmail.com</a></p>
 </aside>
 <div class="enquiry-form">
 <h2>Project enquiry</h2><p class="form-intro">Fields marked * are required.</p>
-<form id="project-enquiry">
+<iframe name="enquiry-response" id="enquiry-response" title="Enquiry submission response" hidden></iframe>
+<form id="project-enquiry" method="post" action="https://script.google.com/macros/s/AKfycbz92DlUn-QJoHXoUco6BaPTKXf5fszWtmevBTCEzxK2RTbaDCcXFvV2r6F43uqX-dKf/exec" target="enquiry-response">
+<div class="field" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="website-field">Leave this field empty</label><input id="website-field" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="form-grid">
 <div class="field"><label for="contact-name">Your name *</label><input id="contact-name" name="name" autocomplete="name" maxlength="80" required placeholder="Name"></div>
 <div class="field"><label for="business-name">Business / project name</label><input id="business-name" name="business" maxlength="100" placeholder="Business or project"></div>
@@ -50,7 +52,7 @@
 <div class="field full"><label for="project-details">Tell us about the project *</label><textarea id="project-details" name="details" maxlength="1500" required placeholder="What does your business do, what would you like created, and what should it help you achieve?"></textarea><small>Maximum 1,500 characters. Please don't share passwords, payment details or private customer data.</small></div>
 <div class="field full"><label for="timeline">Preferred timeline (optional)</label><select id="timeline" name="timeline"><option value="">No fixed timeline</option><option>Within 1–2 weeks</option><option>Within a month</option><option>Flexible / just exploring</option></select></div>
 </div>
-<div class="form-actions"><button class="button button-primary" type="submit">Prepare email enquiry ↗</button><p class="form-note">This form does not upload or store your answers. It prepares an email draft in your email app; check it and press Send there if you wish.</p><div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div></div>
+<div class="form-actions"><button class="button button-primary" id="enquiry-submit" type="submit">Send project enquiry ↗</button><p class="form-note">Your enquiry is sent securely to our enquiry service. Please do not include passwords, payment details or sensitive customer information.</p><div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div></div>
 </form>
 </div>
 </div>
@@ -58,24 +60,27 @@
 </main>
 <footer class="footer"><a class="brand brand-footer" href="index.html"><span class="brand-mark">B✳</span><span class="brand-name">BERRIN <b>MAD IDEAS</b><small>IDEAS DIFFERENT. SOLUTIONS BETTER.</small></span></a><p>Ideas Different. Solutions Better. · <a href="mailto:rf983productions@gmail.com">Get in touch</a></p><div class="footer-bottom"><span>© <span data-year></span> Berrin Mad Ideas. All rights reserved.</span><span><a href="mailto:rf983productions@gmail.com">rf983productions@gmail.com</a></span></div></footer>
 <script>
-document.getElementById("project-enquiry").addEventListener("submit",function(event){
- event.preventDefault();
- if(!this.reportValidity()) return;
- const data=new FormData(this);
- const body=[
- "Hello Berrin Mad Ideas,","",
- "I would like to enquire about a project.","",
- "Name: "+data.get("name"),
- "Business / project: "+(data.get("business")||"Not provided"),
- "Reply email: "+data.get("email"),
- "Service: "+data.get("service"),
- "Preferred timeline: "+(data.get("timeline")||"No fixed timeline"),
- "","Project details:",data.get("details"),"","Thank you."
- ].join("\n");
- const subject=encodeURIComponent("Berrin Mad Ideas — Project Enquiry");
- const mailto="mailto:rf983productions@gmail.com?subject="+subject+"&body="+encodeURIComponent(body);
- document.getElementById("form-feedback").textContent="Your email draft is being prepared. Review it before sending.";
- window.location.href=mailto;
+const enquiryForm = document.getElementById("project-enquiry");
+const enquiryFrame = document.getElementById("enquiry-response");
+const enquiryFeedback = document.getElementById("form-feedback");
+const enquiryButton = document.getElementById("enquiry-submit");
+let enquirySubmitted = false;
+
+enquiryForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+  if (!enquiryForm.reportValidity()) return;
+  if (enquirySubmitted) return;
+  enquirySubmitted = true;
+  enquiryButton.disabled = true;
+  enquiryButton.textContent = "Sending…";
+  enquiryFeedback.textContent = "Sending your enquiry…";
+  HTMLFormElement.prototype.submit.call(enquiryForm);
+});
+
+enquiryFrame.addEventListener("load", function() {
+  if (!enquirySubmitted) return;
+  enquiryFeedback.textContent = "Your browser has submitted the enquiry. Thank you! If you do not receive a reply, contact rf983productions@gmail.com.";
+  enquiryButton.textContent = "Enquiry submitted ✓";
 });
 </script>
 </body></html>
